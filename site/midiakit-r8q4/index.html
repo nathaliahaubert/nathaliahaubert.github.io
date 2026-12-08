@@ -190,10 +190,22 @@ h2 span{color:var(--cobre)}
     return String(n);
   };
   $('#email').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Parceria com Nathalia Haubert');
+  function copiarTexto(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => copiarVelho(txt));
+    copiarVelho(txt); return Promise.resolve();
+  }
+  function copiarVelho(txt) {
+    const campo = document.createElement('textarea');
+    campo.value = txt; campo.setAttribute('readonly', ''); campo.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(campo); campo.select(); campo.setSelectionRange(0, 99);
+    try { document.execCommand('copy'); } catch (e) {}
+    campo.remove();
+  }
   let t;
   $('#copiar').onclick = () => {
-    (navigator.clipboard ? navigator.clipboard.writeText(EMAIL) : Promise.reject()).catch(() => {});
-    const a = $('#aviso'); a.textContent = 'E-mail copiado'; a.classList.add('on'); clearTimeout(t); t = setTimeout(() => a.classList.remove('on'), 2000);
+    copiarTexto(EMAIL).then(() => {
+      const a = $('#aviso'); a.textContent = 'E-mail copiado'; a.classList.add('on'); clearTimeout(t); t = setTimeout(() => a.classList.remove('on'), 2000);
+    });
   };
   $('#pdf').onclick = () => window.print();
 
