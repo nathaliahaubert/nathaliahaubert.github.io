@@ -156,6 +156,7 @@ dialog{border:0;padding:0;background:transparent;color:var(--tinta);max-width:no
 dialog::backdrop{background:rgba(43,29,22,.5)}
 .folha{margin:auto auto 0;width:min(100%,440px)}
 .folha .dentro{background:var(--creme);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;max-height:92vh;overflow-y:auto}
+.folha .dentro>*{flex-shrink:0}
 .folha[open] .dentro{animation:sobe .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .alca{align-self:center;width:40px;height:4px;border-radius:4px;background:var(--linha)}
