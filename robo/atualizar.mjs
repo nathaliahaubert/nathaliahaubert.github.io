@@ -76,6 +76,24 @@ function lerCSV(t) {
   if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
   return linhas;
 }
+// fotos que vêm por link são baixadas pro site, assim não somem se a loja mudar o endereço
+async function baixarFotos(produtos) {
+  let mudou = false;
+  await fs.mkdir(new URL('img/produtos/', SITE), { recursive: true });
+  for (const p of produtos) {
+    if (!urlOk(p.foto)) continue;
+    const nome = (norm(p.marca + '-' + p.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'produto').slice(0, 60);
+    try {
+      const r = await fetch(p.foto, { headers: { 'user-agent': 'Mozilla/5.0 (link-na-bio)' } });
+      const tipo = r.headers.get('content-type') || '';
+      if (!r.ok || !tipo.startsWith('image/')) throw new Error(r.status + ' ' + tipo);
+      const ext = tipo.includes('png') ? 'png' : tipo.includes('webp') ? 'webp' : 'jpg';
+      await fs.writeFile(new URL('img/produtos/' + nome + '.' + ext, SITE), Buffer.from(await r.arrayBuffer()));
+      p.foto = 'img/produtos/' + nome + '.' + ext; mudou = true;
+    } catch (e) { console.log('Foto de', p.nome, 'não baixou, fica o link:', e.message); }
+  }
+  return mudou;
+}
 if (urlOk(CFG.planilhaCsv)) {
   try {
     const linhas = lerCSV(await baixar(CFG.planilhaCsv));
@@ -85,28 +103,20 @@ if (urlOk(CFG.planilhaCsv)) {
     for (const r of linhas) {
       const tipo = norm(col(r, 'tipo'));
       if (!tipo) continue;
-      const item = { secao: col(r, 'secao'), marca: col(r, 'marca'), nome: col(r, 'nome'), cupom: col(r, 'cupom'), link: col(r, 'link'), foto: col(r, 'foto'), linkCurto: col(r, 'link curto', 'link_curto') };
+      const item = { secao: col(r, 'secao'), marca: col(r, 'marca'), nome: col(r, 'nome'), cupom: col(r, 'cupom'), link: col(r, 'link'), foto: col(r, 'foto'), linkCurto: col(r, 'link curto', 'link_curto'), loja: col(r, 'loja') };
       (tipo.startsWith('cupom') ? out.cupons : out.produtos).push(item);
     }
-    // fotos que vêm por link são baixadas pro site, assim não somem se a loja mudar o endereço
-    await fs.mkdir(new URL('img/produtos/', SITE), { recursive: true });
-    for (const p of out.produtos) {
-      if (!urlOk(p.foto)) continue;
-      const nome = (norm(p.marca + '-' + p.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'produto').slice(0, 60);
-      try {
-        const r = await fetch(p.foto, { headers: { 'user-agent': 'Mozilla/5.0 (link-na-bio)' } });
-        const tipo = r.headers.get('content-type') || '';
-        if (!r.ok || !tipo.startsWith('image/')) throw new Error(r.status + ' ' + tipo);
-        const ext = tipo.includes('png') ? 'png' : tipo.includes('webp') ? 'webp' : 'jpg';
-        await fs.writeFile(new URL('img/produtos/' + nome + '.' + ext, SITE), Buffer.from(await r.arrayBuffer()));
-        p.foto = 'img/produtos/' + nome + '.' + ext;
-      } catch (e) { console.log('Foto de', p.nome, 'não baixou, fica o link:', e.message); }
-    }
+    await baixarFotos(out.produtos);
     if (out.cupons.length || out.produtos.length) {
       await gravar('data/conteudo.json', JSON.stringify(out, null, 2) + '\n');
       console.log('Planilha ok:', out.cupons.length, 'cupons e', out.produtos.length, 'produtos');
     }
   } catch (e) { console.log('Planilha ficou como estava:', e.message); }
+}
+
+if (!urlOk(CFG.planilhaCsv)) {
+  const c = await lerJSON('data/conteudo.json', null);
+  if (c && await baixarFotos(c.produtos || [])) await gravar('data/conteudo.json', JSON.stringify(c, null, 2) + '\n');
 }
 
 // 4) Links curtos

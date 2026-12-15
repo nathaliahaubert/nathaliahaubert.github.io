@@ -125,6 +125,8 @@ svg{flex:none}
 .prod .pm{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);min-height:14px}
 .prod .pn{font-size:14px;line-height:1.3;min-height:36px}
 .prod .pf{display:flex;align-items:center;justify-content:space-between;min-height:30px;padding:0 6px 6px}
+.afiliada{margin:-4px 4px 0;font-size:12px;line-height:1.4;color:var(--suave)}
+.prod .tag.loja{font-family:inherit;font-weight:500}
 .prod .tag{font-family:var(--mono);font-size:12px;color:var(--cobre-esc);background:var(--cobre-claro);padding:4px 8px;border-radius:8px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seta{position:absolute;right:-6px;top:61px;width:44px;height:44px;border-radius:50%;background:var(--cobre);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(43,29,22,.18);transition:opacity .2s,transform .2s}
 .seta:active{transform:scale(.92)}
@@ -279,6 +281,7 @@ dialog::backdrop{background:rgba(43,29,22,.5)}
     <div class="prateleira" id="prateleira"></div>
     <button class="seta" id="seta" type="button" aria-label="Ver mais produtos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
   </div>
+  <p class="afiliada surge">Os cupons e links daqui são de afiliada: posso ganhar comissão quando você compra por eles.</p>
   <p class="vazio" id="vazio" hidden>Esse ainda não está aqui, mas pode me perguntar nos comentários.</p>
 
   <section class="tile feed surge" id="instagram">
@@ -420,7 +423,7 @@ dialog::backdrop{background:rgba(43,29,22,.5)}
     for (const r of linhas) {
       const tipo = norm(col(r, 'tipo'));
       if (!tipo) continue;
-      const item = { secao: col(r, 'secao'), marca: col(r, 'marca'), nome: col(r, 'nome'), cupom: col(r, 'cupom'), link: col(r, 'link'), foto: col(r, 'foto'), linkCurto: col(r, 'link curto', 'link_curto') };
+      const item = { secao: col(r, 'secao'), marca: col(r, 'marca'), nome: col(r, 'nome'), cupom: col(r, 'cupom'), link: col(r, 'link'), foto: col(r, 'foto'), linkCurto: col(r, 'link curto', 'link_curto'), loja: col(r, 'loja') };
       (tipo.startsWith('cupom') ? out.cupons : out.produtos).push(item);
     }
     return out;
@@ -479,7 +482,7 @@ dialog::backdrop{background:rgba(43,29,22,.5)}
       return '<a class="prod"' + (tem ? ' href="' + esc(p.link) + '" target="_blank" rel="noopener"' : '') + ' data-i="' + i + '" data-umami-event="' + esc(('produto · ' + p.nome).slice(0,50)) + '" data-umami-event-nome="' + esc(p.nome) + '">' +
         '<span class="foto">' + foto + '</span>' +
         '<span class="info"><span class="pm">' + esc(p.marca) + '</span><span class="pn">' + esc(p.nome) + '</span></span>' +
-        '<span class="pf">' + (p.cupom ? '<span class="tag">' + esc(p.cupom) + '</span>' : '<span></span>') + (tem ? ICON.seta : '') + '</span></a>';
+        '<span class="pf">' + (p.cupom ? '<span class="tag">' + esc(p.cupom) + '</span>' : p.loja ? '<span class="tag loja">' + esc(p.loja) + '</span>' : '<span></span>') + (tem ? ICON.seta : '') + '</span></a>';
     }).join('');
     box.scrollLeft = 0;
     $('#vazio').hidden = lista.length > 0;

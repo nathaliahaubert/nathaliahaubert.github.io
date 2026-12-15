@@ -27,6 +27,106 @@
   ],
   "produtos": [
     {
+      "secao": "Favoritos do canal",
+      "marca": "Catharine Hill",
+      "nome": "Paleta de sombras 30 cores",
+      "cupom": "",
+      "link": "https://meli.la/2GePAMN",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_722242-MLA83334383130_042025-O.webp",
+      "loja": "Mercado Livre",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Benefit",
+      "nome": "Bronzer Hoola",
+      "cupom": "",
+      "link": "https://meli.la/2G2b1iv",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_978114-MLA110699028170_052026-O.webp",
+      "loja": "Mercado Livre",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "M·A·C Cosmetics",
+      "nome": "Máscara In Extreme Dimension",
+      "cupom": "SOUMAC-1791",
+      "link": "https://www.maccosmetics.com.br/product/13839/26749/produtos/maquiagem/olhos/mascara/mascara-de-cilios-in-extreme-dimension-3d-black",
+      "foto": "https://sdcdn.io/mac/br/mac_sku_MN6501_1x1_0.png",
+      "loja": "",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Mari Maria",
+      "nome": "Base Velvet Skin",
+      "cupom": "NATHHAUBERT10",
+      "link": "https://www.marimariamakeup.com/products/mm-base-corret-mat-velvet-skin-2-0",
+      "foto": "https://cdn.shopify.com/s/files/1/0731/6147/4209/files/BAUNILHA_95300a42-fbf5-4768-846a-512ecf96a1d9.png",
+      "loja": "",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Belas Garden",
+      "nome": "Pó solto Soft Focus",
+      "cupom": "",
+      "link": "https://meli.la/1suHFH8",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_956755-MLB114532806548_082026-O-po-facial-soft-focus-solto-belas-garden.webp",
+      "loja": "Mercado Livre",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Makeup by Mario",
+      "nome": "Paleta Ethereal Eyes",
+      "cupom": "",
+      "link": "https://meli.la/2iQZti1",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_877465-MLA110758799179_042026-O.webp",
+      "loja": "Mercado Livre",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "M·A·C Cosmetics",
+      "nome": "Corretivo Studio Fix 24h",
+      "cupom": "SOUMAC-1791",
+      "link": "https://www.maccosmetics.com.br/product/16051/60430/produtos/outlet/corretivo-liquido-matte-studio-fix-24-horas",
+      "foto": "https://sdcdn.io/mac/br/mac_sku_SF4X30_1x1_0.png",
+      "loja": "",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Mascavo",
+      "nome": "Paleta The Timeless",
+      "cupom": "",
+      "link": "https://meli.la/21cKH4N",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_958161-MLB117447596386_102026-O-paleta-de-sombras-the-timeless-mascavo.webp",
+      "loja": "Mercado Livre",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Mari Maria",
+      "nome": "Corretivo Cover Up",
+      "cupom": "NATHHAUBERT10",
+      "link": "https://www.marimariamakeup.com/products/corretivo-cover-up-mari-maria-makeup",
+      "foto": "https://cdn.shopify.com/s/files/1/0731/6147/4209/files/CORRETIVO-COVER-UP---01.png",
+      "loja": "",
+      "linkCurto": ""
+    },
+    {
+      "secao": "Favoritos do canal",
+      "marca": "Ruby Rose × Natalia Beauty",
+      "nome": "Cera de sobrancelha Brow On Top",
+      "cupom": "",
+      "link": "https://meli.la/2ZVDPq7",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_683922-MLA90968686326_082025-O.webp",
+      "loja": "Mercado Livre",
+      "linkCurto": ""
+    },
+    {
       "secao": "Skincare",
       "marca": "Creamy",
       "nome": "Duo Hidratante Acalma & Repara",
