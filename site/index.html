@@ -193,6 +193,9 @@ dialog::backdrop{background:rgba(43,29,22,.5)}
 .modal .grande span{color:var(--cobre)}
 .modal .peq{font-size:14px;color:var(--suave)}
 .modal .botao{margin:0 8px}
+.kit-opcoes{display:grid;gap:8px;margin:0 0 8px}
+.kit-opcoes[hidden]{display:none}
+.kit-opcoes p{margin:4px 8px 0;font-size:13px;text-align:center}
 
 /* aviso */
 .aviso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);background:var(--cobre);color:#fff;padding:14px 22px;border-radius:20px;font-size:14px;font-weight:700;line-height:1.4;text-align:center;max-width:min(320px,calc(100% - 48px));opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999;box-shadow:0 14px 34px rgba(43,29,22,.35)}
@@ -313,6 +316,11 @@ dialog::backdrop{background:rgba(43,29,22,.5)}
     <span class="rotulo" id="publis-rotulo" hidden>Últimos trabalhos</span>
     <div class="publis" id="marcas-publis"></div>
     <a class="botao cheio" id="marcas-kit" data-umami-event="solicitar-midia-kit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Solicitar mídia kit</a>
+    <div class="kit-opcoes" id="kit-opcoes" hidden>
+      <p>Meu e-mail já foi copiado: <b id="kit-email"></b></p>
+      <a class="botao borda" id="kit-gmail" target="_blank" rel="noopener" data-umami-event="midia-kit · abriu gmail">Abrir no Gmail</a>
+      <a class="botao borda" id="kit-app" data-umami-event="midia-kit · abriu app de e-mail">Abrir no app de e-mail</a>
+    </div>
     <button type="button" class="botao borda" id="marcas-email" data-umami-event="marcas-copiar-email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Copiar e-mail</button>
   </div>
 </dialog>
@@ -501,9 +509,17 @@ dialog::backdrop{background:rgba(43,29,22,.5)}
       '<a class="publi" href="' + esc(p.link) + '" target="_blank" rel="noopener" data-umami-event="' + esc(('publi · ' + p.marca).slice(0,50)) + '" data-umami-event-marca="' + esc(p.marca) + '">' +
       '<img src="' + esc(p.capa) + '" alt="Publi para ' + esc(p.marca) + '" loading="lazy"><span>' + esc(p.marca) + '</span></a>').join('');
     $('#marcas-email').onclick = copiarEmail;
-    $('#marcas-kit').target = '_blank';
-    $('#marcas-kit').href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent('Mídia kit · Nathalia Haubert') +
-      '&body=' + encodeURIComponent('Oi, Nathalia! Sou da marca ___ e gostaria de receber o seu mídia kit.\n\n');
+    const assunto = 'Mídia kit · Nathalia Haubert';
+    const corpo = 'Oi, Nathalia! Sou da marca ___ e gostaria de receber o seu mídia kit.\n\n';
+    $('#kit-email').textContent = CFG.email;
+    $('#kit-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CFG.email) + '&su=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+    $('#kit-app').href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+    $('#marcas-kit').href = '#';
+    $('#marcas-kit').addEventListener('click', (e) => {
+      e.preventDefault();
+      copiar(CFG.email);
+      $('#kit-opcoes').hidden = false;
+    });
   }
   function formatar(n) {
     n = Number(n); if (!n) return '';
